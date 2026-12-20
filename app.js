@@ -1,151 +1,175 @@
 (function () {
   'use strict';
 
-  // ==================== BILINGUAL DICTIONARY (EN default / ZH factory review) ====================
+  // ==================== BILINGUAL DICTIONARY (EN default / ZH review) ====================
   const ZH = {
     strip_loc: '源头精密制造工厂 · 中国江苏无锡',
-    strip_export: '海关备案自营进出口 · 支持 EXW / FOB / CIF / 英国及欧盟 DDP 门到门',
+    strip_export: '中国海关备案自营进出口 · 支持按客户图纸定制加工',
+    strip_est: '2016 年成立 · 江苏省科技型中小企业',
     brand_sub: '无锡精密机电制造',
     nav_products: '真实产品',
     nav_facility: '无锡工厂实拍',
-    nav_specs: '电动缸参数',
-    nav_cap: '加工能力',
-    nav_qa: '质检与出口',
+    nav_cap: '加工范围',
+    nav_qa: '出口与质检',
+    nav_ind: '下游应用',
     nav_rfq: '传图纸询价 (RFQ)',
-    hero_badge: '成立于 2016 · 江苏省科技型中小企业 · 自营进出口资质',
-    hero_title: '面向英国及欧洲工业的精密电动缸与 CNC 定制零部件源头工厂',
-    hero_lead: '专注伺服电动缸、316L 耐腐蚀不锈钢轴承座、高压泵头大型机械件、高精度石油管件与微米级 CNC 定制加工——江苏无锡源头直供，附全套英文质检与材质报告，直达英国及欧洲客户厂区。',
-    hero_cta1: '上传 CAD 图纸 · 24 小时精准报价',
+    hero_badge: '2016 年成立 · 江苏省科技型中小企业 · 海关备案自营出口',
+    hero_title: '无锡源头工厂：精密活塞杆、轴类与非标机械零部件定制制造',
+    hero_lead: '无锡市德博斯科技有限公司专注电镀活塞杆、不锈钢石油钻井管、精密法兰盖板、重载轴承座、长套加工及各类按图定制 CNC 机械零部件，自有无锡生产车间与自营进出口资质。',
+    hero_cta1: '提交工程图纸获取报价',
     hero_cta2: '浏览六大实拍产品线',
-    kpi_tol: '精密加工公差',
-    kpi_mtc: '材质溯源报告',
-    kpi_lead: '快速打样交期',
-    kpi_moq: '灵活起订批量',
-    hc_1: '表面粗糙度',
-    hc_2: '常备材质',
-    hc_3: '英欧交付',
-    tr_1_t: '源头工厂直供价',
-    tr_1_d: '跳过中间贸易商加价，直接对接工程技术团队。',
-    tr_2_t: '每批随货附完整质检单',
-    tr_2_d: '随货提供英文尺寸检验报告及钢厂原始材质证明。',
-    tr_3_t: '支持 1~5 件小批量打样',
-    tr_3_d: '先出首件样品验证精度，满意后再进入批量生产。',
-    tr_4_t: '出口级防锈包装与清关',
-    tr_4_d: 'VCI 气相防锈真空包装、免熏蒸木箱，支持 DDP/CIF。',
+    kpi_1: '江苏无锡实体工厂',
+    kpi_2_v: '自营出口',
+    kpi_2: '海关信用平台备案',
+    kpi_3_v: '厂内全流程',
+    kpi_3: '车削 · 深孔 · 磨削',
+    kpi_4_v: '来图定制',
+    kpi_4: '支持 2D / 3D 图纸',
+    hc_1: '核心工艺',
+    hc_1_v: 'CNC · 深孔 · 精磨',
+    hc_2: '加工材质',
+    hc_2_v: '不锈钢 · 合金钢 · 碳钢',
+    hc_3: '精准报价',
+    hc_3_v: '按工程图纸核算',
+    tr_1_t: '源头实体工厂直连',
+    tr_1_d: '直接对接无锡生产工厂，减少中间环节，技术沟通更直接。',
+    tr_2_t: '严格按图评估加工',
+    tr_2_d: '具体公差、表面处理与材质要求均依据客户图纸核实确认。',
+    tr_3_t: '厂内自有核心设备',
+    tr_3_d: '配备 CNC 数控车床、深孔钻/珩磨、长轴卧式车床与精密磨削工段。',
+    tr_4_t: '正规自营进出口资质',
+    tr_4_d: '已在中国海关企业信用信息平台备案，具备外贸出口基础。',
     prod_kicker: '无锡德博斯 100% 真实产品实拍 · 共 12 款核心件',
     prod_title: '核心实拍产品线（点击右下角缩略图可切换同类真图）',
     f_all: '全部产品 (6)',
-    f_act: '活塞杆与缸体',
+    f_act: '活塞杆与活塞套',
     f_fluid: '油气管与法兰',
     f_bear: '轴承座与滑块',
     f_cnc: 'CNC 轴类与长套',
-    p1_tag: '拳头核心 · 活塞杆与活塞套',
+    p1_tag: '核心件 · 活塞杆与活塞套',
     p1_title: '电镀活塞杆、阶梯活塞杆与精密活塞套',
-    p1_desc: '厂内自主加工硬铬电镀活塞杆、高精度阶梯执行杆与深孔活塞套，专为伺服电动缸与重型液压缸提供核心高精度运动副。',
-    p2_tag: '重型焊接 / CNC 精镗',
-    p2_title: '重载轴承座与精密轴承滑块',
-    p2_desc: '按图定制重型不锈钢/结构钢轴承座与多槽精密轴承块，广泛应用于海工、水处理、重型传送带与工程机械设备。',
+    p1_desc: '加工硬铬电镀活塞杆、阶梯执行杆及带槽/带螺纹精密活塞套，适用于电动缸及液压缸核心配套部件。',
+    p1_b1: '• 硬铬电镀与精密磨削活塞杆表面',
+    p1_b2: '• 配套加工阶梯杆、活塞套等缸体组件',
+    p1_b3: '• 尺寸与公差严格依据客户工程图纸确认',
+    p4_tag: '油气机械 · 不锈钢钻井管',
+    p4_title: '不锈钢石油钻井管',
+    p4_desc: '高精度外锥车削、深孔内孔加工及端部螺纹加工的不锈钢石油钻井管及石油机械管类零件。',
+    p4_b1: '• 不锈钢及合金钢管类精密机械加工',
+    p4_b2: '• 支持外锥车削、深孔加工及精密螺纹',
+    p4_b3: '• 具体钢号与随货材质文件按订单确认',
     p3_tag: '多孔法兰盖板与固定座',
     p3_title: '精密法兰盖板精加工件与固定座环',
-    p3_desc: '多孔位高精度 CNC 钻攻法兰盖板、泵头端盖与精密车削固定座环，密封端面光洁平整，满足高压工业泵组严苛要求。',
-    p4_tag: '油气级不锈钢钻井管',
-    p4_title: '不锈钢石油钻井管（深孔精磨）',
-    p4_desc: '高精度锥度车削、深孔珩磨与特种螺纹加工的不锈钢石油钻井管，支持炉批号溯源并附 EN 10204 3.1 材质证明。',
+    p3_desc: '多孔位 CNC 钻攻法兰盖板、泵头端盖类机械件与精密车削固定座环，用于工业泵组及重型机械装配。',
+    p3_b1: '• 多孔位 CNC 钻孔、攻丝与阶梯孔精镗',
+    p3_b2: '• 端面平整度与同轴度按图纸要求控制',
+    p3_b3: '• 适用于泵头端盖、法兰连接与定位环件',
+    p2_tag: '重载轴承座与轴承滑块',
+    p2_title: '重载轴承座与精密轴承块',
+    p2_desc: '按图定制焊接精镗型重载轴承座与带安装槽的精密铣削轴承块，稳固支撑各类工业设备传动轴。',
+    p2_b1: '• 重载焊接拱形轴承座及精密内孔镗削',
+    p2_b2: '• 带长圆安装槽与沟槽的精密铣削轴承块',
+    p2_b3: '• 不锈钢或结构钢材质按客户图纸定制',
     p5_tag: '自动车床轴类与锁紧块',
     p5_title: '自动车床精密轴类件与多孔锁紧块',
-    p5_desc: '大/小批量数控车削阶梯轴、带键槽传动轴与多排孔精密铣削锁紧块，直接按客户 2D/3D 图纸精准交付。',
-    p6_tag: '长套加工 · 化纤高速主轴',
+    p5_desc: '按 2D/3D 图纸精密加工阶梯轴、带扁位/键槽轴类件及多排孔铣削锁紧块，满足自动化与通用机械配套。',
+    p5_b1: '• 阶梯轴、主轴及自动车床精密轴类零件',
+    p5_b2: '• 精密铣削锁紧块、多孔支架与结构块件',
+    p5_b3: '• 支持 .STEP / .STP / .IGES / .DXF / .PDF 图纸',
+    p6_tag: '长套加工 · 化纤卷绕头配件',
     p6_title: '纺织机器配长套件与化纤卷绕头配件',
-    p6_desc: '超长深孔精磨套筒与高转速化纤卷绕头精密主轴件，严控跳动与动平衡，服务高端纺机与化纤自动化设备厂。',
-    btn_tour: '看工厂实拍',
+    p6_desc: '依托厂内长床身车削与深孔加工设备，生产纺织机械超长精密套筒及化纤卷绕头锥形精密配件。',
+    p6_b1: '• 纺织机械用超长精密管套零部件',
+    p6_b2: '• 化纤卷绕头精密锥套与装配部件',
+    p6_b3: '• 厂内完成长轴车削、深孔加工与精磨',
+    btn_quote: '按图咨询报价',
+    btn_upload_small: '上传图纸询价',
     fac_kicker: '100% 无锡德博斯真实车间环境实拍',
     fac_title: '走进我们的无锡精密制造车间',
-    fac_cta: '预约视频云看厂',
+    fac_cta: '联系工厂团队',
     fac1_t: 'CNC 数控车床与批量加工产线',
-    fac1_d: '成排数控车床与加工中心集群，原料管材与棒材分区整齐备料，交付稳定可控。',
-    fac2_t: '专业深孔钻削与珩磨工段',
-    fac2_d: '重型长床身深孔加工及珩磨设备，专攻电动缸筒、纺织长套与高精度石油钻井管。',
+    fac1_d: '成排数控车床与加工中心集群，原料管材与棒材分区整齐备料。',
+    fac2_t: '深孔钻削与珩磨工段',
+    fac2_d: '长床身深孔加工及珩磨设备，用于缸筒、纺织长套与石油钻井管加工。',
     fac3_t: '重型卧式车床与长轴加工区',
-    fac3_d: '重型长床身车床专区，胜任超长活塞杆、卷绕头主轴及厚壁管件的高精度加工。',
-    fac4_t: '精密磨削与成品规范托盘待发区',
-    fac4_d: '精磨完工的活塞杆与长轴整齐码放托盘，等待全检与出口防锈木箱打包发货。',
-    ec_core_t: '自主精磨活塞杆与深孔缸筒核心能力',
-    ec_core_d: '厂内掌握硬铬电镀活塞杆精磨与深孔缸套加工能力，为伺服电动缸与自动化压装设备提供零泄漏、长寿命核心保障。',
-    ft_proto: '英文官网 v2.0 · 已全面换上德博斯官方烫金 Logo、5 张无锡车间实拍与 12 款真实产品照片（上线前替换真实外贸邮箱即可对外发布）。',
-    btn_quote: '获取英文报价',
-    btn_cad: '3D 图纸 (.STEP)',
-    btn_cap: '查看公差能力',
-    btn_docs: '查看质检文件',
-    btn_upload_small: '上传图纸获取 CNC 报价',
-    ec_kicker: '工程选型参数表 · DB-EC 系列',
-    ec_title: '伺服电动缸技术规格总览',
-    ec_dl: '下载英文选型册与 3D 模型',
-    th_series: '系列型号',
-    th_thrust: '最大推力',
-    th_stroke: '行程范围',
-    th_speed: '最高速度',
-    th_rep: '重复定位精度',
-    th_screw: '传动结构',
-    th_ip: '防护等级',
-    ec_note: '* 支持按客户要求定制耳轴/法兰安装接口、316L 海工防腐蚀推杆，以及西门子 / SEW / 博世 / 安川 / 松下等品牌伺服电机转接板。',
-    ec_core_t: '核心精密磨制滚珠丝杠传动',
-    ec_core_d: '厂内精密磨削活塞杆、高强度缸筒深孔加工配合低摩擦循环滚珠丝杠，为自动化压装、夹紧与测试台提供零漏油精准驱动。',
-    cap_kicker: '厂内精密制造实力',
-    cap_title: '加工工艺、公差能力与工程材质库',
-    cap_proc_t: '精密加工能力矩阵',
+    fac3_d: '重型卧式长床身车床专区，加工长活塞杆、卷绕头主轴及厚壁管件。',
+    fac4_t: '精密磨削与成品托盘待发区',
+    fac4_d: '磨削完工的杆件与长轴整齐码放托盘，等待检验与发货安排。',
+    cap_kicker: '厂内加工工艺范围',
+    cap_title: '核心加工工艺与工程范围',
+    cap_proc_t: '主要机加工工艺',
     ct_proc: '加工工艺',
-    ct_tol: '可达公差',
-    ct_finish: '表面粗糙度',
-    ct_use: '典型成品件',
-    cap_mat_t: '常用认证工程材质',
-    mg_ss: '不锈钢与耐腐蚀合金',
-    mg_alloy: '合金钢与结构钢',
-    mg_nonf: '有色金属与特种合金',
-    mg_surf: '热处理与表面处理',
-    qa_kicker: '让欧洲买家放心的质量体系',
-    qa_title: '对标英国与欧盟工业供应商审核标准',
-    qa1_t: 'EN 10204 3.1 材质全程溯源',
-    qa1_d: '原材料采购自正规钢厂并附化学成分与力学性能报告，加工全程保留炉批号追踪，可按要求激光打标至成品。',
-    qa2_t: '关键尺寸 100% 检测与英文报告',
-    qa2_d: '每批出货检测同轴度、螺纹规、孔径公差与粗糙度，随货附英文版首件检验/出厂实测报告。',
-    qa3_t: '出口海运级防锈真空包装',
-    qa3_d: '精密表面防锈油防护 + VCI 气相防锈真空密封 + ISPM-15 出口免熏蒸木箱，远洋发往英国/欧洲不锈不损。',
-    qa4_t: '自营海关出口与灵活贸易条款',
-    qa4_d: '中国海关正式备案自营出口商，灵活支持 EXW 无锡、FOB 上海、CIF 英国/欧洲港口及 DDP 送货上门。',
-    ind_kicker: '成熟下游应用场景',
-    ind_title: '重点服务的英国与欧洲下游行业',
-    ind1_t: '石油天然气与北海海上风电',
-    ind1_d: '高精度油气管件、高压泵头、阀套与耐海水腐蚀 316L 轴承座，精准匹配苏格兰阿伯丁等油气与海工运维需求。',
-    ind2_t: '工业自动化与机器人产线',
-    ind2_d: '伺服电动缸、精密压装模组、线性执行部件与非标 CNC 机械臂配套零件。',
-    ind3_t: '食品饮料与威士忌酒厂灌装线',
-    ind3_d: '耐高压水洗 304/316L 不锈钢轴承座、洁净输送轴与无油环保电动推杆。',
-    ind4_t: '重型工程机械与环保水处理',
-    ind4_d: '大型精密加工泵壳、重载执行缸筒及污水处理厂耐腐蚀传动备件。',
-    rfq_kicker: '在线工程询价系统 (RFQ)',
-    rfq_title: '上传工程图纸，24 小时内获取英文明细报价',
-    rfq_desc: '直接上传 3D 模型（.STEP / .IGES）或 2D 图纸（.PDF / .DXF）。无锡工程团队将在 24 小时内反馈加工可行性（DFM）、材质报告与发往英国/欧盟的门到门报价。',
-    rs1_t: '上传图纸与技术要求',
-    rs1_d: '看图前可先签署保密协议（NDA），保障客户知识产权。',
-    rs2_t: '24 小时出具 DFM 与明细报价',
-    rs2_d: '支持英镑 (£)、欧元 (€) 或美元 ($) 分项清晰报价。',
-    rs3_t: '快速打样并附全套质检单',
-    rs3_d: '先寄出首件样品与英文检测数据表，客户确认无误后再做大货。',
+    ct_use: '典型成品零部件',
+    ct_tol: '精度与规格',
+    cp1_n: 'CNC 数控车削与自动车床',
+    cp1_p: '阶梯轴、活塞杆、螺纹套筒、固定座环',
+    cp2_n: 'CNC 铣削与多孔钻攻',
+    cp2_p: '多孔法兰盖板、锁紧块、带槽轴承块',
+    cp3_n: '深孔钻镗与珩磨',
+    cp3_p: '缸筒管件、纺织机长套、不锈钢石油钻井管',
+    cp4_n: '精密磨削与表面电镀配套',
+    cp4_p: '电镀活塞杆、精密配合轴颈与耐磨表面',
+    cp_print: '按客户图纸评估确认',
+    cap_note: '* 具体可达公差、最大加工长度/直径、热处理/表面处理工艺与交货期，均以收到工程图纸后的实际技术评估为准。',
+    cap_mat_t: '常见加工材质与图纸格式',
+    mg_1: '常见金属材质类别（具体牌号按询盘核实）',
+    m_ss: '不锈钢系列',
+    m_as: '合金钢系列',
+    m_cs: '碳钢 / 结构钢',
+    m_cu: '有色金属（按需确认）',
+    mg_2: '常见配套后处理（按图纸协商）',
+    f_hc: '硬铬电镀',
+    f_gr: '外圆 / 内圆磨削',
+    f_ht: '热处理工艺',
+    f_th: '精密螺纹加工',
+    mg_3: '支持接收的工程图纸格式',
+    qa_kicker: '务实透明的工厂合作流程',
+    qa_title: '实事求是的制造与出口配合',
+    qa1_t: '正规海关备案自营出口',
+    qa1_d: '2016 年成立于江苏无锡，入选江苏省科技型中小企业，并在中国海关企业信用信息平台完成自营进出口备案。',
+    qa2_t: '先看图纸、后给准确承诺',
+    qa2_d: '每一份询价均由工厂技术人员先审图，核实具体材质牌号、公差可行性与真实交期后再正式报价，不虚标参数。',
+    qa3_t: '核心工序厂内可控',
+    qa3_d: 'CNC 车削、深孔加工、长轴车床与磨削均在自有车间完成，方便打样沟通与出货前尺寸核对。',
+    qa4_t: '务实出口包装与贸易条款',
+    qa4_d: '支持出口防锈保护包装，具体贸易方式（如 EXW 无锡 / FOB 上海等）及所需质检单据均按订单提前明确约定。',
+    ind_kicker: '下游应用领域',
+    ind_title: '产品服务的主要工业场景',
+    ind1_t: '石油天然气与石化设备',
+    ind1_d: '不锈钢石油钻井管、多孔法兰盖板及石化泵阀精密机械零部件。',
+    ind2_t: '自动化与缸体执行设备',
+    ind2_d: '电镀活塞杆、阶梯执行杆、活塞套与各类 CNC 精密传动轴。',
+    ind3_t: '纺织、化纤与输送机械',
+    ind3_d: '纺织机长套件、化纤卷绕头配件、重载轴承座与精密轴承块。',
+    ind4_t: '工程机械与环保水处理',
+    ind4_d: '泵头端盖零件、固定座环、锁紧块及各类非标机械定制备件。',
+    rfq_kicker: '源头工厂在线询价 (RFQ)',
+    rfq_title: '提交工程图纸，获取务实的工厂技术评估与报价',
+    rfq_desc: '请附上您的 2D 或 3D 工程图纸，并说明所需材质牌号、预计数量与检验要求。无锡团队将直接审核工艺可行性并反馈清晰的分项报价。',
+    rs1_t: '提交图纸与具体技术要求',
+    rs1_d: '注明具体材质牌号、关键公差、采购数量及希望配合的检验文件。',
+    rs2_t: '工艺可行性审核与工厂报价',
+    rs2_d: '由工厂直接确认能否加工、单价、起订量及真实合理的交货周期。',
+    rs3_t: '样品核对与批量交付',
+    rs3_d: '先确认样品尺寸与质量标准，双方认可后再安排大货生产与出口发货。',
+    cb_loc: '中国江苏省无锡市 · 成立于 2016 年',
+    cb_exp: '中国海关备案自营出口企业 · 江苏省科技型中小企业',
     fl_name: '您的姓名 *',
     fl_comp: '公司名称 *',
     fl_email: '工作邮箱 *',
-    fl_region: '交货目的地 / 贸易条款',
+    fl_region: '意向贸易方式',
     fl_prod: '询价产品类别',
-    fl_qty: '预计采购数量',
+    fl_qty: '预计采购规模',
     fl_file: '上传工程图纸（可选：.STEP / .STP / .IGES / .DXF / .PDF）',
     dz_click: '点击选择图纸文件，或直接拖拽到此处',
-    fl_docs: '所需随货质检文件',
-    fl_notes: '材质、公差与交期备注',
-    btn_submit_rfq: '提交询价（24 小时内回复英文报价）',
-    ft_desc: '无锡市德博斯科技有限公司 · 精密电动缸、316L 不锈钢轴承座、石油泵头及 CNC 精密加工源头工厂（2016 年成立，海关备案自营出口）。',
-    ft_proto: '英文官网原型 v1.0 · 正式上线前替换厂里真实邮箱、车间实拍图与真实 3D STEP 模型文件即可使用。',
-    cad_desc: '欧洲机械工程师选型时非常看重“直接下载 3D STEP 模型”——正式上线后把工厂真实图纸放上去，工程师输入工作邮箱即可下载，自动沉淀为高意向海外采购线索！',
-    cad_cta: '咨询此型号 / 提交定制图纸报价'
+    fl_docs: '希望沟通确认的随货文件（可选）',
+    doc_mtc: '原材料材质证明',
+    doc_qc: '出厂尺寸检验单',
+    doc_nda: '看图前签署保密协议 (NDA)',
+    fl_notes: '具体材质牌号、关键公差与交货港口备注',
+    btn_submit_rfq: '生成并提交工程询价摘要',
+    ft_desc: '无锡市德博斯科技有限公司 · 2016 年成立 · 海关备案自营出口 · 精密活塞杆、石油钻井管、法兰盖板、轴承座与 CNC 定制加工。',
+    ft_proto: '页面所有具体公差、材质牌号及贸易条款均以客户图纸审核确认结果为准。'
   };
 
   // Save original English strings
@@ -209,32 +233,6 @@
     };
   });
 
-  // ==================== CAD MODAL ====================
-  const cadModal = document.getElementById('cad-modal');
-  const cadTitle = document.getElementById('cad-modal-title');
-  const cadCode = document.getElementById('cad-modal-code');
-  let activeCadModel = '';
-
-  document.querySelectorAll('[data-cad-modal]').forEach(btn => {
-    btn.onclick = () => {
-      activeCadModel = btn.getAttribute('data-cad-modal');
-      cadTitle.textContent = `3D CAD (.STEP) — ${activeCadModel}`;
-      cadCode.textContent = `Package: ${activeCadModel}_2D_PDF + 3D_STEP_Rev2026.zip (Demo Prototype Placeholder)`;
-      cadModal.classList.remove('hidden');
-    };
-  });
-
-  document.getElementById('cad-modal-close').onclick = () => cadModal.classList.add('hidden');
-  cadModal.onclick = (e) => { if (e.target === cadModal) cadModal.classList.add('hidden'); };
-  document.getElementById('cad-to-rfq').onclick = () => {
-    cadModal.classList.add('hidden');
-    const notes = document.getElementById('rfq-notes');
-    if (notes && !notes.value.includes(activeCadModel)) {
-      notes.value = `Interested in 3D CAD & spec sheet for ${activeCadModel}. ` + notes.value;
-    }
-    document.getElementById('rfq').scrollIntoView({ behavior: 'smooth' });
-  };
-
   // ==================== FILE DROPZONE & RFQ FORM ====================
   const dropZone = document.getElementById('drop-zone');
   const fileInput = document.getElementById('rfq-file');
@@ -286,23 +284,23 @@
       `Work Email   : ${email}`,
       `Product Line : ${product}`,
       `Quantity     : ${qty}`,
-      `Delivery     : ${region}`,
+      `Trade Terms  : ${region}`,
       `CAD File     : ${attachedFileName}`,
-      `Required QA  : ${docs.length ? docs.join(', ') : 'Standard QC'}`,
+      `Docs Requested: ${docs.length ? docs.join(', ') : 'Standard'}`,
       `Notes        : ${notes}`
     ].join('\n');
 
     rfqForm.classList.add('hidden');
     rfqResult.classList.remove('hidden');
     rfqResult.innerHTML = `
-      <h3>✓ ${currentLang === 'zh' ? '询价单已生成（演示模式）' : 'RFQ Received — Reference ' + refId}</h3>
+      <h3>✓ ${currentLang === 'zh' ? '询价摘要已生成（编号 ' + refId + '）' : 'RFQ Summary Generated — ' + refId}</h3>
       <p>${currentLang === 'zh'
-        ? '正式上线接入邮箱或后端后，此英文询价单与图纸将自动发送到工厂外贸邮箱。'
-        : 'Thank you. Our Wuxi engineering desk will review your requirements and respond within 24 business hours.'}</p>
+        ? '接入厂里真实外贸邮箱后，客户提交的询价单将直接发送到指定邮箱。'
+        : 'Thank you. Copy this inquiry summary or send it directly with your drawing once live email routing is connected.'}</p>
       <pre class="rfq-summary-pre mono">${summary}</pre>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button type="button" class="btn btn-dark btn-sm" id="btn-copy-rfq">${currentLang === 'zh' ? '复制询价摘要' : 'Copy RFQ Summary'}</button>
-        <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-reset-rfq">${currentLang === 'zh' ? '返回继续演示' : 'Submit Another RFQ'}</button>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-reset-rfq">${currentLang === 'zh' ? '返回继续填写' : 'Submit Another RFQ'}</button>
       </div>
     `;
 
@@ -313,7 +311,7 @@
     document.getElementById('btn-reset-rfq').onclick = () => {
       rfqForm.reset();
       attachedFileName = 'None attached';
-      fileLabel.textContent = 'Max 50 MB · Strictly Confidential (NDA Ready)';
+      fileLabel.textContent = 'Supported: .STEP · .STP · .IGES · .DXF · .PDF';
       fileLabel.style.color = '';
       rfqResult.classList.add('hidden');
       rfqForm.classList.remove('hidden');
