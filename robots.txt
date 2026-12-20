@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wuxi-debosi.onrender.com/sitemap.xml
