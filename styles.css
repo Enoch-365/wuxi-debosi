@@ -25,6 +25,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+section,
+.field,
+input,
+select,
+textarea {
+  scroll-margin-top: 96px;
 }
 
 body {
@@ -179,6 +188,60 @@ body {
 
 .main-nav a:hover {
   color: var(--amber-dark);
+}
+
+.header-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--slate-200);
+  background: var(--slate-100);
+  color: var(--navy-900);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  background: var(--white);
+  border-bottom: 1px solid var(--slate-200);
+  box-shadow: var(--shadow-md);
+  padding: 14px 22px 18px;
+}
+
+.mobile-drawer.open {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-drawer a {
+  text-decoration: none;
+  color: var(--navy-900);
+  font-size: 15px;
+  font-weight: 600;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--slate-100);
+}
+
+.mobile-drawer a.btn {
+  color: var(--white);
+  border-bottom: none;
+  margin-top: 6px;
+  padding: 11px 16px;
+}
+
+.header-cta .btn {
+  white-space: nowrap;
 }
 
 /* ==================== BUTTONS ==================== */
@@ -364,30 +427,38 @@ body {
 
 .hero-spec-card {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
-  background: rgba(8, 17, 27, 0.88);
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(8, 17, 27, 0.90);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 10px;
-  padding: 12px 16px;
+  padding: 11px 14px;
   display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 14px;
-  align-items: center;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+.spec-card-row {
+  min-width: 0;
 }
 
 .spec-card-row span {
   display: block;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #94a3b8;
+  margin-bottom: 2px;
 }
 
 .spec-card-row strong {
-  font-size: 12.5px;
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
   color: var(--white);
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 /* ==================== TRUST BAR ==================== */
@@ -1083,9 +1154,33 @@ body {
   .main-nav {
     display: none;
   }
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
 }
 
 @media (max-width: 640px) {
+  .header-inner {
+    height: auto;
+    min-height: 64px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    gap: 10px;
+  }
+  .brand-text strong {
+    font-size: 14px;
+  }
+  .brand-text span {
+    font-size: 9.5px;
+    letter-spacing: 0.8px;
+  }
+  .brand-logo-img {
+    width: 36px;
+    height: 36px;
+  }
+  .header-cta {
+    display: none;
+  }
   .hero h1 { font-size: 28px; }
   .hero-kpis,
   .product-grid,

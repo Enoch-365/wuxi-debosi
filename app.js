@@ -195,6 +195,24 @@
 
   langBtn.onclick = () => applyLanguage(currentLang === 'en' ? 'zh' : 'en');
 
+  // ==================== MOBILE HAMBURGER MENU ====================
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  if (mobileBtn && mobileDrawer) {
+    mobileBtn.onclick = () => {
+      const open = mobileDrawer.classList.toggle('open');
+      mobileBtn.textContent = open ? '✕' : '☰';
+      mobileBtn.setAttribute('aria-expanded', String(open));
+    };
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.onclick = () => {
+        mobileDrawer.classList.remove('open');
+        mobileBtn.textContent = '☰';
+        mobileBtn.setAttribute('aria-expanded', 'false');
+      };
+    });
+  }
+
   // ==================== PRODUCT THUMBNAIL SWITCHER ====================
   document.querySelectorAll('.product-card').forEach(card => {
     const mainImg = card.querySelector('.main-prod-img');

@@ -78,10 +78,21 @@
         <a href="#industries" data-i18n="nav_ind">Applications</a>
       </nav>
 
-      <div class="header-cta">
-        <a href="#rfq" class="btn btn-amber" data-i18n="nav_rfq">Submit Drawing / RFQ</a>
+      <div class="header-actions-wrap">
+        <div class="header-cta">
+          <a href="#rfq" class="btn btn-amber" data-i18n="nav_rfq">Submit Drawing / RFQ</a>
+        </div>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#products" data-i18n="nav_products">Products</a>
+      <a href="#facility" data-i18n="nav_facility">Our Factory</a>
+      <a href="#capabilities" data-i18n="nav_cap">Capabilities</a>
+      <a href="#quality" data-i18n="nav_qa">Export &amp; QA</a>
+      <a href="#industries" data-i18n="nav_ind">Applications</a>
+      <a href="#rfq" class="btn btn-amber" data-i18n="nav_rfq">Submit Drawing / RFQ</a>
+    </nav>
   </header>
 
   <!-- ==================== HERO SECTION ==================== -->
@@ -648,7 +659,7 @@
             <div class="field">
               <label data-i18n="fl_file">Attach Engineering Drawing (Optional — .STEP, .STP, .IGES, .DXF, .PDF)</label>
               <div id="drop-zone" class="drop-zone">
-                <input type="file" id="rfq-file" accept=".step,.stp,.iges,.igs,.dxf,.dwg,.pdf,.png,.jpg,.zip" hidden />
+                <input type="file" id="rfq-file" name="drawing" accept=".step,.stp,.iges,.igs,.dxf,.dwg,.pdf,.png,.jpg,.zip" style="display:none;" />
                 <div class="dz-text">
                   <strong data-i18n="dz_click">Click to select file or drag &amp; drop drawing here</strong>
                   <span id="dz-file-label" class="mono">Supported: .STEP · .STP · .IGES · .DXF · .PDF</span>
