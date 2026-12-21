@@ -163,20 +163,38 @@
     fl_qty: '预计采购规模',
     fl_file: '上传工程图纸（可选：.STEP / .STP / .IGES / .DXF / .PDF）',
     dz_click: '点击选择图纸文件，或直接拖拽到此处',
+    dz_sub: '最大 5 MB · 支持 .STEP · .STP · .IGES · .DXF · .PDF · .ZIP',
     fl_docs: '希望沟通确认的随货文件（可选）',
     doc_mtc: '原材料材质证明',
     doc_qc: '出厂尺寸检验单',
     doc_nda: '看图前签署保密协议 (NDA)',
     fl_notes: '具体材质牌号、关键公差与交货港口备注',
-    btn_submit_rfq: '生成并提交工程询价摘要',
+    btn_submit_rfq: '提交图纸并发送询价邮件',
+    rfq_send_note: '点击后将通过表单直发至绑定收件邮箱（支持随单发送 5 MB 以内图纸附件）。',
+    opt_fob: 'FOB 上海港',
+    opt_exw: 'EXW 无锡工厂交货',
+    opt_cif: 'CIF（请在备注注明目的港）',
+    opt_tbd: '待协商确认',
+    q_trial: '样品 / 小批量试单',
+    q_small: '小批量（10 – 100 件）',
+    q_med: '中批量（100 – 1,000 件）',
+    q_vol: '大批量 / 长期复购',
+    ph_name: '例如：王先生 / James Campbell',
+    ph_comp: '例如：您的公司名称',
+    ph_email: '例如：name@company.com',
+    ph_notes: '请填写具体材质牌号、关键公差要求、目的港口/国家及期望交货时间...',
     ft_desc: '无锡市德博斯科技有限公司 · 2016 年成立 · 海关备案自营出口 · 精密活塞杆、石油钻井管、法兰盖板、轴承座与 CNC 定制加工。',
     ft_proto: '页面所有具体公差、材质牌号及贸易条款均以客户图纸审核确认结果为准。'
   };
 
-  // Save original English strings
+  // Save original English strings & placeholders
   const EN = {};
   document.querySelectorAll('[data-i18n]').forEach(el => {
     EN[el.getAttribute('data-i18n')] = el.textContent;
+  });
+  const EN_PH = {};
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+    EN_PH[el.getAttribute('data-i18n-placeholder')] = el.getAttribute('placeholder') || '';
   });
 
   const LANG_KEY = 'debosi_lang';
@@ -210,6 +228,11 @@
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (dict[key]) el.textContent = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const val = currentLang === 'zh' ? ZH[key] : EN_PH[key];
+      if (val) el.setAttribute('placeholder', val);
     });
     document.title = PAGE_TITLES[currentLang];
     langBtn.textContent = currentLang === 'zh' ? '🌐 Switch to English' : '🌐 中文对照';
@@ -279,17 +302,28 @@
     };
   });
 
-  // ==================== FILE DROPZONE & RFQ FORM ====================
+  // ==================== FILE DROPZONE & REAL EMAIL RFQ FORM ====================
   const dropZone = document.getElementById('drop-zone');
   const fileInput = document.getElementById('rfq-file');
   const fileLabel = document.getElementById('dz-file-label');
-  let attachedFileName = 'None attached';
+  const rfqForm = document.getElementById('rfq-form');
+  const rfqResult = document.getElementById('rfq-result');
+  const rfqSubmitBtn = document.getElementById('rfq-submit-btn');
+  const rfqRefInput = document.getElementById('rfq-ref-input');
 
   function handleFile(file) {
     if (!file) return;
+    const maxBytes = 5 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      fileInput.value = '';
+      fileLabel.textContent = currentLang === 'zh'
+        ? '⚠️ 文件超过 5 MB 上限，请压缩后再试'
+        : '⚠️ File exceeds 5 MB limit — please compress or reduce file size.';
+      fileLabel.style.color = '#b91c1c';
+      return;
+    }
     const kb = Math.max(1, Math.round(file.size / 1024));
-    attachedFileName = `${file.name} (${kb} KB)`;
-    fileLabel.textContent = `✓ Attached: ${attachedFileName}`;
+    fileLabel.textContent = (currentLang === 'zh' ? '✓ 已添加附件：' : '✓ Attached: ') + `${file.name} (${kb} KB)`;
     fileLabel.style.color = '#15803d';
   }
 
@@ -305,62 +339,66 @@
     e.preventDefault();
     dropZone.classList.remove('dragover');
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+      try {
+        const dt = new DataTransfer();
+        dt.items.add(e.dataTransfer.files[0]);
+        fileInput.files = dt.files;
+      } catch (_) {}
       handleFile(e.dataTransfer.files[0]);
     }
   };
 
-  const rfqForm = document.getElementById('rfq-form');
-  const rfqResult = document.getElementById('rfq-result');
-
-  rfqForm.onsubmit = (e) => {
-    e.preventDefault();
+  // Real multipart POST submission to FormSubmit (supports CAD/PDF file attachments!)
+  rfqForm.onsubmit = () => {
     const refId = 'DB-RFQ-2026-' + String(Math.floor(1000 + Math.random() * 9000));
-    const name = document.getElementById('rfq-name').value.trim();
-    const company = document.getElementById('rfq-company').value.trim();
-    const email = document.getElementById('rfq-email').value.trim();
-    const region = document.getElementById('rfq-region').value;
-    const product = document.getElementById('rfq-product').value;
-    const qty = document.getElementById('rfq-qty').value;
-    const notes = document.getElementById('rfq-notes').value.trim() || '—';
-    const docs = Array.from(document.querySelectorAll('input[name="req_doc"]:checked')).map(c => c.value);
+    if (rfqRefInput) rfqRefInput.value = refId;
+    try { sessionStorage.setItem('debosi_last_rfq_ref', refId); } catch (_) {}
+    if (rfqSubmitBtn) {
+      rfqSubmitBtn.disabled = true;
+      rfqSubmitBtn.textContent = currentLang === 'zh'
+        ? '⏳ 正在发送询价单与附件，请稍候…'
+        : '⏳ Sending RFQ & attachment, please wait…';
+    }
+    return true;
+  };
 
-    const summary = [
-      `Reference ID : ${refId}`,
-      `Contact      : ${name} (${company})`,
-      `Work Email   : ${email}`,
-      `Product Line : ${product}`,
-      `Quantity     : ${qty}`,
-      `Trade Terms  : ${region}`,
-      `CAD File     : ${attachedFileName}`,
-      `Docs Requested: ${docs.length ? docs.join(', ') : 'Standard'}`,
-      `Notes        : ${notes}`
-    ].join('\n');
+  // Show thank-you confirmation when FormSubmit redirects back to ?rfq=sent#rfq
+  function renderSentConfirmation() {
+    let params;
+    try { params = new URLSearchParams(window.location.search); } catch (_) { return; }
+    if (params.get('rfq') !== 'sent') return;
 
+    let lastRef = '';
+    try { lastRef = sessionStorage.getItem('debosi_last_rfq_ref') || ''; } catch (_) {}
     rfqForm.classList.add('hidden');
     rfqResult.classList.remove('hidden');
     rfqResult.innerHTML = `
-      <h3>✓ ${currentLang === 'zh' ? '询价摘要已生成（编号 ' + refId + '）' : 'RFQ Summary Generated — ' + refId}</h3>
-      <p>${currentLang === 'zh'
-        ? '接入厂里真实外贸邮箱后，客户提交的询价单将直接发送到指定邮箱。'
-        : 'Thank you. Copy this inquiry summary or send it directly with your drawing once live email routing is connected.'}</p>
-      <pre class="rfq-summary-pre mono">${summary}</pre>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-dark btn-sm" id="btn-copy-rfq">${currentLang === 'zh' ? '复制询价摘要' : 'Copy RFQ Summary'}</button>
-        <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-reset-rfq">${currentLang === 'zh' ? '返回继续填写' : 'Submit Another RFQ'}</button>
-      </div>
+      <h3>✓ ${currentLang === 'zh'
+        ? '询价单已成功发送！' + (lastRef ? `（编号 ${lastRef}）` : '')
+        : 'RFQ Sent Successfully!' + (lastRef ? ` (${lastRef})` : '')}</h3>
+      <p style="margin-bottom:14px;">${currentLang === 'zh'
+        ? '您的工程询价信息（及图纸附件）已直接发送至工厂外贸接收邮箱，我们会尽快审图并与您联系。'
+        : 'Your engineering inquiry and attachment have been delivered directly to our team. We will review your drawing and reply to your work email promptly.'}</p>
+      <button type="button" class="btn btn-dark btn-sm" id="btn-reset-rfq">${currentLang === 'zh' ? '继续发送新询价' : 'Submit Another RFQ'}</button>
     `;
 
-    document.getElementById('btn-copy-rfq').onclick = () => {
-      navigator.clipboard.writeText(summary).catch(() => {});
-      document.getElementById('btn-copy-rfq').textContent = currentLang === 'zh' ? '✓ 已复制' : '✓ Copied';
-    };
     document.getElementById('btn-reset-rfq').onclick = () => {
+      try {
+        const clean = new URL(window.location.href);
+        clean.searchParams.delete('rfq');
+        window.history.replaceState({}, '', clean.toString());
+      } catch (_) {}
       rfqForm.reset();
-      attachedFileName = 'None attached';
-      fileLabel.textContent = 'Supported: .STEP · .STP · .IGES · .DXF · .PDF';
+      if (rfqSubmitBtn) {
+        rfqSubmitBtn.disabled = false;
+        rfqSubmitBtn.textContent = currentLang === 'zh' ? ZH.btn_submit_rfq : EN.btn_submit_rfq;
+      }
+      fileLabel.textContent = currentLang === 'zh' ? ZH.dz_sub : EN.dz_sub;
       fileLabel.style.color = '';
       rfqResult.classList.add('hidden');
       rfqForm.classList.remove('hidden');
     };
-  };
+  }
+
+  renderSentConfirmation();
 })();

@@ -605,30 +605,37 @@
         </div>
 
         <div class="rfq-form-card">
-          <form id="rfq-form">
+          <form id="rfq-form" action="https://formsubmit.co/wang44708@gmail.com" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="New Engineering RFQ — Wuxi Debosi Website" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_next" value="https://wuxi-debosi.onrender.com/?rfq=sent#rfq" />
+            <input type="hidden" name="RFQ_Reference" id="rfq-ref-input" value="" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
             <div class="form-row-2">
               <div class="field">
                 <label for="rfq-name" data-i18n="fl_name">Your Name *</label>
-                <input type="text" id="rfq-name" required placeholder="e.g. James Campbell" />
+                <input type="text" id="rfq-name" name="Name" required placeholder="e.g. James Campbell" data-i18n-placeholder="ph_name" />
               </div>
               <div class="field">
                 <label for="rfq-company" data-i18n="fl_comp">Company Name *</label>
-                <input type="text" id="rfq-company" required placeholder="e.g. Your Company Ltd" />
+                <input type="text" id="rfq-company" name="Company" required placeholder="e.g. Your Company Ltd" data-i18n-placeholder="ph_comp" />
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="field">
                 <label for="rfq-email" data-i18n="fl_email">Work Email *</label>
-                <input type="email" id="rfq-email" required placeholder="name@company.com" />
+                <input type="email" id="rfq-email" name="email" required placeholder="name@company.com" data-i18n-placeholder="ph_email" />
               </div>
               <div class="field">
                 <label for="rfq-region" data-i18n="fl_region">Preferred Trade Terms</label>
-                <select id="rfq-region">
-                  <option value="FOB Shanghai">FOB Shanghai</option>
-                  <option value="EXW Wuxi">EXW Wuxi</option>
-                  <option value="CIF (Specify Port in Notes)">CIF (Specify Port in Notes)</option>
-                  <option value="To Be Discussed">To Be Discussed</option>
+                <select id="rfq-region" name="Trade_Terms">
+                  <option value="FOB Shanghai" data-i18n="opt_fob">FOB Shanghai</option>
+                  <option value="EXW Wuxi" data-i18n="opt_exw">EXW Wuxi</option>
+                  <option value="CIF (Specify Port in Notes)" data-i18n="opt_cif">CIF (Specify Port in Notes)</option>
+                  <option value="To Be Discussed" data-i18n="opt_tbd">To Be Discussed</option>
                 </select>
               </div>
             </div>
@@ -636,22 +643,22 @@
             <div class="form-row-2">
               <div class="field">
                 <label for="rfq-product" data-i18n="fl_prod">Product Category</label>
-                <select id="rfq-product">
-                  <option value="Chrome-Plated Piston Rods &amp; Cylinder Sleeves">Chrome-Plated Piston Rods &amp; Cylinder Sleeves</option>
-                  <option value="Stainless Steel Oilfield Drilling Pipes">Stainless Steel Oilfield Drilling Pipes</option>
-                  <option value="Machined Flange Cover Plates &amp; Retaining Seats">Machined Flange Cover Plates &amp; Retaining Seats</option>
-                  <option value="Bearing Housings &amp; Precision Bearing Blocks">Bearing Housings &amp; Precision Bearing Blocks</option>
-                  <option value="Custom CNC Machined Shafts &amp; Blocks">Custom CNC Machined Shafts &amp; Blocks</option>
-                  <option value="Long Precision Sleeves &amp; Winding Head Parts">Long Precision Sleeves &amp; Winding Head Parts</option>
+                <select id="rfq-product" name="Product_Category">
+                  <option value="Chrome-Plated Piston Rods &amp; Cylinder Sleeves" data-i18n="p1_title">Chrome-Plated Piston Rods &amp; Cylinder Sleeves</option>
+                  <option value="Stainless Steel Oilfield Drilling Pipes" data-i18n="p4_title">Stainless Steel Oilfield Drilling Pipes</option>
+                  <option value="Machined Flange Cover Plates &amp; Retaining Seats" data-i18n="p3_title">Machined Flange Cover Plates &amp; Retaining Seats</option>
+                  <option value="Bearing Housings &amp; Precision Bearing Blocks" data-i18n="p2_title">Bearing Housings &amp; Precision Bearing Blocks</option>
+                  <option value="Custom CNC Machined Shafts &amp; Blocks" data-i18n="p5_title">CNC Auto-Lathe Shafts &amp; Multi-Hole Locking Blocks</option>
+                  <option value="Long Precision Sleeves &amp; Winding Head Parts" data-i18n="p6_title">Long Precision Sleeves &amp; Fiber Winding Head Parts</option>
                 </select>
               </div>
               <div class="field">
                 <label for="rfq-qty" data-i18n="fl_qty">Estimated Quantity</label>
-                <select id="rfq-qty">
-                  <option value="Sample / Trial Order">Sample / Trial Order</option>
-                  <option value="Small Batch (10 – 100 pcs)">Small Batch (10 – 100 pcs)</option>
-                  <option value="Medium Batch (100 – 1,000 pcs)">Medium Batch (100 – 1,000 pcs)</option>
-                  <option value="Volume / Recurring Order">Volume / Recurring Order</option>
+                <select id="rfq-qty" name="Estimated_Quantity">
+                  <option value="Sample / Trial Order" data-i18n="q_trial">Sample / Trial Order</option>
+                  <option value="Small Batch (10 – 100 pcs)" data-i18n="q_small">Small Batch (10 – 100 pcs)</option>
+                  <option value="Medium Batch (100 – 1,000 pcs)" data-i18n="q_med">Medium Batch (100 – 1,000 pcs)</option>
+                  <option value="Volume / Recurring Order" data-i18n="q_vol">Volume / Recurring Order</option>
                 </select>
               </div>
             </div>
@@ -659,10 +666,10 @@
             <div class="field">
               <label data-i18n="fl_file">Attach Engineering Drawing (Optional — .STEP, .STP, .IGES, .DXF, .PDF)</label>
               <div id="drop-zone" class="drop-zone">
-                <input type="file" id="rfq-file" name="drawing" accept=".step,.stp,.iges,.igs,.dxf,.dwg,.pdf,.png,.jpg,.zip" style="display:none;" />
+                <input type="file" id="rfq-file" name="attachment" accept=".step,.stp,.iges,.igs,.dxf,.dwg,.pdf,.png,.jpg,.zip" style="display:none;" />
                 <div class="dz-text">
                   <strong data-i18n="dz_click">Click to select file or drag &amp; drop drawing here</strong>
-                  <span id="dz-file-label" class="mono">Supported: .STEP · .STP · .IGES · .DXF · .PDF</span>
+                  <span id="dz-file-label" class="mono" data-i18n="dz_sub">Up to 5 MB · Supported: .STEP · .STP · .IGES · .DXF · .PDF · .ZIP</span>
                 </div>
               </div>
             </div>
@@ -670,21 +677,22 @@
             <div class="field">
               <label data-i18n="fl_docs">Optional Documentation to Discuss</label>
               <div class="check-row">
-                <label><input type="checkbox" name="req_doc" value="Raw Material Certificate" /> <span data-i18n="doc_mtc">Material Certificate</span></label>
-                <label><input type="checkbox" name="req_doc" value="Dimensional Inspection Sheet" /> <span data-i18n="doc_qc">Inspection Sheet</span></label>
-                <label><input type="checkbox" name="req_doc" value="NDA Prior to Review" /> <span data-i18n="doc_nda">NDA Prior to Review</span></label>
+                <label><input type="checkbox" name="Requested_Documents" value="Raw Material Certificate" /> <span data-i18n="doc_mtc">Material Certificate</span></label>
+                <label><input type="checkbox" name="Requested_Documents" value="Dimensional Inspection Sheet" /> <span data-i18n="doc_qc">Inspection Sheet</span></label>
+                <label><input type="checkbox" name="Requested_Documents" value="NDA Prior to Review" /> <span data-i18n="doc_nda">NDA Prior to Review</span></label>
               </div>
             </div>
 
             <div class="field">
               <label for="rfq-notes" data-i18n="fl_notes">Material Grade, Tolerance &amp; Project Details</label>
-              <textarea id="rfq-notes" rows="3" placeholder="Please specify exact material grade, key tolerances, destination port/country, and target schedule..."></textarea>
+              <textarea id="rfq-notes" name="Project_Notes" rows="3" placeholder="Please specify exact material grade, key tolerances, destination port/country, and target schedule..." data-i18n-placeholder="ph_notes"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-amber btn-lg full-width" data-i18n="btn_submit_rfq">Generate &amp; Submit RFQ Summary</button>
+            <button type="submit" id="rfq-submit-btn" class="btn btn-amber btn-lg full-width" data-i18n="btn_submit_rfq">Send Drawing &amp; Request Quote</button>
+            <p class="table-footnote" style="text-align:center; margin-top:10px;" data-i18n="rfq_send_note">Direct email delivery with drawing attachment (up to 5 MB).</p>
           </form>
 
-          <!-- Instant Confirmation Preview -->
+          <!-- Real Submission Confirmation Banner -->
           <div id="rfq-result" class="rfq-result hidden"></div>
         </div>
       </div>
