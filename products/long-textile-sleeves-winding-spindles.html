@@ -26,12 +26,14 @@
   <div class="top-strip">
     <div class="container top-strip-inner">
       <div class="strip-left">
-        <span><strong>Direct Manufacturer · Wuxi, Jiangsu, China</strong></span>
+        <span><strong data-i18n="strip_loc">Direct Manufacturer · Wuxi, Jiangsu, China</strong></span>
         <span class="sep">|</span>
-        <span>China Customs Registered Direct Exporter · Est. 2016</span>
+        <span data-i18n="strip_export">China Customs Registered Direct Exporter · Est. 2016</span>
       </div>
       <div class="strip-right">
-        <a href="../index.html" style="color:#fde68a; text-decoration:none; font-weight:600;">← Back to Home</a>
+        <a href="../index.html" style="color:#fde68a; text-decoration:none; font-weight:600;" data-i18n="back_home">← Back to Home</a>
+        <span class="sep">|</span>
+        <button id="lang-toggle" class="lang-btn" type="button" title="Switch language">🌐 中文对照</button>
       </div>
     </div>
   </div>
@@ -42,24 +44,34 @@
         <img src="../assets/debosi-logo-badge.png" alt="Debosi Technology Official Logo" class="brand-logo-img" />
         <div class="brand-text">
           <strong>DEBOSI TECHNOLOGY</strong>
-          <span>WUXI PRECISION MANUFACTURING</span>
+          <span data-i18n="brand_sub">WUXI PRECISION MANUFACTURING</span>
         </div>
       </a>
       <nav class="main-nav">
-        <a href="../index.html#products">All Products</a>
-        <a href="../index.html#facility">Our Factory</a>
-        <a href="../index.html#capabilities">Capabilities</a>
-        <a href="../index.html#quality">Export &amp; QA</a>
+        <a href="../index.html#products" data-i18n="nav_all">All Products</a>
+        <a href="../index.html#facility" data-i18n="nav_fac">Our Factory</a>
+        <a href="../index.html#capabilities" data-i18n="nav_cap">Capabilities</a>
+        <a href="../index.html#quality" data-i18n="nav_qa">Export &amp; QA</a>
       </nav>
-      <div class="header-cta">
-        <a href="../index.html#rfq" class="btn btn-amber">Submit Drawing / RFQ</a>
+      <div class="header-actions-wrap">
+        <div class="header-cta">
+          <a href="../index.html#rfq" class="btn btn-amber" data-i18n="nav_rfq">Submit Drawing / RFQ</a>
+        </div>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false">☰</button>
       </div>
     </div>
+    <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="../index.html#products" data-i18n="nav_all">All Products</a>
+      <a href="../index.html#facility" data-i18n="nav_fac">Our Factory</a>
+      <a href="../index.html#capabilities" data-i18n="nav_cap">Capabilities</a>
+      <a href="../index.html#quality" data-i18n="nav_qa">Export &amp; QA</a>
+      <a href="../index.html#rfq" class="btn btn-amber" data-i18n="nav_rfq">Submit Drawing / RFQ</a>
+    </nav>
   </header>
 
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <div class="container">
-      <a href="../index.html">Home</a> &nbsp;/&nbsp; <a href="../index.html#products">Products</a> &nbsp;/&nbsp; <span>Long Precision Textile Machinery Sleeves & Chemical Fiber Winding Head Parts</span>
+      <a href="../index.html" data-i18n="bc_home">Home</a> &nbsp;/&nbsp; <a href="../index.html#products" data-i18n="bc_prod">Products</a> &nbsp;/&nbsp; <span data-i18n="pdp_h1">Long Precision Textile Machinery Sleeves & Chemical Fiber Winding Head Parts</span>
     </div>
   </nav>
 
@@ -74,50 +86,50 @@
             
               <button type="button" class="pdp-thumb-card active" data-src="../assets/real/prod_textile_sleeves.jpg?v=hd">
                 <img src="../assets/real/prod_textile_sleeves.jpg?v=hd" alt="Long Textile Sleeves" />
-                <span>Long Textile Sleeves</span>
+                <span data-i18n="thumb_0">Long Textile Sleeves</span>
               </button>
             
               <button type="button" class="pdp-thumb-card " data-src="../assets/real/prod_fiber_winding.jpg?v=hd">
                 <img src="../assets/real/prod_fiber_winding.jpg?v=hd" alt="Fiber Winding Head Parts" />
-                <span>Fiber Winding Head Parts</span>
+                <span data-i18n="thumb_1">Fiber Winding Head Parts</span>
               </button>
             
               <button type="button" class="pdp-thumb-card " data-src="../assets/real/workshop_lathe_bay.jpg?v=hd">
                 <img src="../assets/real/workshop_lathe_bay.jpg?v=hd" alt="Long-Shaft Lathe Bay" />
-                <span>Long-Shaft Lathe Bay</span>
+                <span data-i18n="thumb_2">Long-Shaft Lathe Bay</span>
               </button>
             
           </div>
         </div>
 
         <div class="pdp-info">
-          <span class="section-kicker">LONG-BED TURNING · DEEP-HOLE SLEEVES · FIBER SPINDLES</span>
-          <h1>Long Precision Textile Machinery Sleeves & Chemical Fiber Winding Head Parts</h1>
-          <p class="pdp-lead">Wuxi Debosi Technology leverages dedicated long-bed horizontal lathes, deep-hole boring equipment, and precision grinding to manufacture long tubular sleeves and tapered winding head components for textile and chemical-fiber equipment.</p>
+          <span class="section-kicker" data-i18n="pdp_kicker">LONG-BED TURNING · DEEP-HOLE SLEEVES · FIBER SPINDLES</span>
+          <h1 data-i18n="pdp_h1">Long Precision Textile Machinery Sleeves & Chemical Fiber Winding Head Parts</h1>
+          <p class="pdp-lead" data-i18n="pdp_lead">Wuxi Debosi Technology leverages dedicated long-bed horizontal lathes, deep-hole boring equipment, and precision grinding to manufacture long tubular sleeves and tapered winding head components for textile and chemical-fiber equipment.</p>
 
           <div class="pdp-box">
-            <h2>Key Manufacturing Highlights</h2>
+            <h2 data-i18n="box_hl">Key Manufacturing Highlights</h2>
             <ul>
-              <li>Long-length flanged tubular sleeves with smooth precision-machined bores and outer walls</li>
-              <li>Tapered chemical-fiber winding head spindles and black-finished mounting bases</li>
-              <li>Dedicated long-bed horizontal turning and deep-hole boring capacity in Wuxi</li>
-              <li>Direct OEM replacement and custom build-to-print engineering cooperation</li>
+              <li data-i18n="hl_0">Long-length flanged tubular sleeves with smooth precision-machined bores and outer walls</li>
+              <li data-i18n="hl_1">Tapered chemical-fiber winding head spindles and black-finished mounting bases</li>
+              <li data-i18n="hl_2">Dedicated long-bed horizontal turning and deep-hole boring capacity in Wuxi</li>
+              <li data-i18n="hl_3">Direct OEM replacement and custom build-to-print engineering cooperation</li>
             </ul>
           </div>
 
           <div class="pdp-box">
-            <h2>Typical Downstream Applications</h2>
+            <h2 data-i18n="box_app">Typical Downstream Applications</h2>
             <ul>
-              <li>Chemical fiber spinning and high-speed winding head machinery</li>
-              <li>Industrial textile manufacturing equipment & long guide sleeves</li>
-              <li>Long cylindrical rollers, barrels, and precision tubular assemblies</li>
-              <li>Specialized industrial OEMs requiring long-length concentric machining</li>
+              <li data-i18n="app_0">Chemical fiber spinning and high-speed winding head machinery</li>
+              <li data-i18n="app_1">Industrial textile manufacturing equipment & long guide sleeves</li>
+              <li data-i18n="app_2">Long cylindrical rollers, barrels, and precision tubular assemblies</li>
+              <li data-i18n="app_3">Specialized industrial OEMs requiring long-length concentric machining</li>
             </ul>
           </div>
 
           <div class="hero-actions" style="margin-bottom:0;">
-            <a href="../index.html#rfq" class="btn btn-amber btn-lg">Upload Drawing &amp; Request Quote</a>
-            <a href="../index.html#facility" class="btn btn-outline-dark btn-lg">View Our Wuxi Workshop</a>
+            <a href="../index.html#rfq" class="btn btn-amber btn-lg" data-i18n="cta_rfq">Upload Drawing &amp; Request Quote</a>
+            <a href="../index.html#facility" class="btn btn-outline-dark btn-lg" data-i18n="cta_fac">View Our Wuxi Workshop</a>
           </div>
         </div>
       </div>
@@ -127,20 +139,20 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-kicker">ENGINEERING &amp; SOURCING FAQ</span>
-            <h2>Frequently Asked Questions</h2>
+            <span class="section-kicker" data-i18n="faq_kicker">ENGINEERING &amp; SOURCING FAQ</span>
+            <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
           </div>
         </div>
         <div class="faq-list">
           
             <div class="faq-item">
-              <h3>Do you machine both the outer taper and deep internal bore in-house?</h3>
-              <p>Yes. Our Wuxi facility houses both heavy long-bed horizontal lathes and deep-hole boring/honing machines, allowing consistent concentricity control.</p>
+              <h3 data-i18n="faq_q_0">Do you machine both the outer taper and deep internal bore in-house?</h3>
+              <p data-i18n="faq_a_0">Yes. Our Wuxi facility houses both heavy long-bed horizontal lathes and deep-hole boring/honing machines, allowing consistent concentricity control.</p>
             </div>
           
             <div class="faq-item">
-              <h3>Can you manufacture spare parts from our existing drawings or samples?</h3>
-              <p>Please share your technical drawings and specifications through our RFQ form so our engineering team can confirm tooling, material, and lead time.</p>
+              <h3 data-i18n="faq_q_1">Can you manufacture spare parts from our existing drawings or samples?</h3>
+              <p data-i18n="faq_a_1">Please share your technical drawings and specifications through our RFQ form so our engineering team can confirm tooling, material, and lead time.</p>
             </div>
           
         </div>
@@ -154,11 +166,11 @@
         <img src="../assets/debosi-logo-full.png" alt="德博斯科技 DEBOSI TECHNOLOGY" class="footer-logo-img" />
         <div>
           <strong class="footer-brand">WUXI DEBOSI TECHNOLOGY CO., LTD.</strong>
-          <p>Wuxi, Jiangsu, China · Est. 2016 · China Customs Registered Direct Exporter · Build-to-Print Precision Machining.</p>
+          <p data-i18n="ft_desc">Wuxi, Jiangsu, China · Est. 2016 · China Customs Registered Direct Exporter · Build-to-Print Precision Machining.</p>
         </div>
       </div>
       <div class="footer-note">
-        <span>All tolerances, steel grades, and delivery terms are confirmed per drawing prior to order.</span>
+        <span data-i18n="ft_note">All tolerances, steel grades, and delivery terms are confirmed per drawing prior to order.</span>
       </div>
     </div>
   </footer>
@@ -173,6 +185,34 @@
           cards.forEach(x => x.classList.toggle('active', x === c));
         };
       });
+
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.onclick = () => {
+          const open = mobileDrawer.classList.toggle('open');
+          mobileBtn.textContent = open ? '✕' : '☰';
+          mobileBtn.setAttribute('aria-expanded', String(open));
+        };
+      }
+
+      const ZH = {"strip_loc":"源头精密制造工厂 · 中国江苏无锡","strip_export":"中国海关备案自营进出口 · 2016 年成立","back_home":"← 返回首页","brand_sub":"无锡精密机电制造","nav_all":"全部产品","nav_fac":"无锡工厂实拍","nav_cap":"加工范围","nav_qa":"出口与质检","nav_rfq":"传图纸询价 (RFQ)","bc_home":"首页","bc_prod":"核心产品","pdp_kicker":"长床身车削 · 深孔长套 · 化纤主轴","pdp_h1":"纺织机器配长套件与化纤卷绕头精密配件","pdp_lead":"依托厂内重型长床身卧式车床、深孔镗磨及精密磨削设备，无锡德博斯专业制造纺织机械超长管套与化纤卷绕头锥形精密组件。","box_hl":"核心制造特点","box_app":"典型下游应用场景","cta_rfq":"上传图纸获取工厂报价","cta_fac":"查看无锡车间实拍","faq_kicker":"工程与采购常见问答","faq_title":"常见问题解答 (FAQ)","ft_desc":"无锡市德博斯科技有限公司 · 2016 年成立 · 中国海关备案自营出口 · 来图精密机械制造。","ft_note":"所有具体公差、钢号与贸易条款均以客户图纸审核确认结果为准。","thumb_0":"纺织机器配长套件","thumb_1":"化纤卷绕头配件","thumb_2":"长轴卧式车床区","hl_0":"带翻边端部的超长精密管套，内外壁均经精密车磨加工","hl_1":"化纤卷绕头精密锥套及发黑装配底座组件","hl_2":"无锡厂内自有长轴卧式车床与深孔加工产线","hl_3":"支持主机厂按图定制配套及工业替换备件加工","app_0":"化纤纺丝与高速卷绕头核心机械设备","app_1":"工业纺织机械及超长导向套筒部件","app_2":"长尺寸精密辊筒、缸筒与管类组件","app_3":"对长件同轴度要求严苛的专用工业设备制造","faq_q_0":"外圆锥度和深内孔都是在你们自己车间加工吗？","faq_a_0":"是的。我们无锡车间同时配备重型长床身卧式车床与深孔钻镗珩磨机，便于整体把控长件的同轴度。","faq_q_1":"可以按我们现有的工程图或样品配做备件吗？","faq_a_1":"欢迎通过首页询价表上传您的工程图纸与技术要求，工厂技术人员会为您核实工艺、材质与交货周期。"};
+      const EN = {};
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        EN[el.getAttribute('data-i18n')] = el.textContent;
+      });
+      let lang = 'en';
+      const btn = document.getElementById('lang-toggle');
+      btn.onclick = () => {
+        lang = lang === 'en' ? 'zh' : 'en';
+        const d = lang === 'zh' ? ZH : EN;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (d[k]) el.textContent = d[k];
+        });
+        btn.textContent = lang === 'zh' ? '🌐 Switch to English' : '🌐 中文对照';
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      };
     })();
   </script>
 </body>
