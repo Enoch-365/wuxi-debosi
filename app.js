@@ -179,21 +179,48 @@
     EN[el.getAttribute('data-i18n')] = el.textContent;
   });
 
+  const LANG_KEY = 'debosi_lang';
+  const PAGE_TITLES = {
+    en: 'Wuxi Debosi Technology | Precision Mechanical Components & Custom CNC Manufacturing',
+    zh: '无锡德博斯科技 | 精密活塞杆、石油钻井管与 CNC 定制制造源头工厂'
+  };
+
+  function getSavedLanguage() {
+    try {
+      const param = new URLSearchParams(window.location.search).get('lang');
+      if (param === 'zh' || param === 'en') {
+        localStorage.setItem(LANG_KEY, param);
+        return param;
+      }
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === 'zh' || stored === 'en') return stored;
+    } catch (_) {}
+    return 'en';
+  }
+
   let currentLang = 'en';
   const langBtn = document.getElementById('lang-toggle');
 
-  function applyLanguage(lang) {
-    currentLang = lang;
-    const dict = lang === 'zh' ? ZH : EN;
+  function applyLanguage(lang, persist) {
+    currentLang = (lang === 'zh') ? 'zh' : 'en';
+    if (persist) {
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (_) {}
+    }
+    const dict = currentLang === 'zh' ? ZH : EN;
     document.querySelectorAll('[data-i18n]').forEach(el => {
       const key = el.getAttribute('data-i18n');
       if (dict[key]) el.textContent = dict[key];
     });
-    langBtn.textContent = lang === 'zh' ? '🌐 Switch to English' : '🌐 中文对照';
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title = PAGE_TITLES[currentLang];
+    langBtn.textContent = currentLang === 'zh' ? '🌐 Switch to English' : '🌐 中文对照';
+    document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
   }
 
-  langBtn.onclick = () => applyLanguage(currentLang === 'en' ? 'zh' : 'en');
+  langBtn.onclick = () => applyLanguage(currentLang === 'en' ? 'zh' : 'en', true);
+
+  // Apply persisted language immediately on load & on browser back/forward (bfcache)
+  applyLanguage(getSavedLanguage(), false);
+  window.addEventListener('pageshow', () => applyLanguage(getSavedLanguage(), false));
 
   // ==================== MOBILE HAMBURGER MENU ====================
   const mobileBtn = document.getElementById('mobile-menu-btn');
